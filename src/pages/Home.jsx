@@ -10,15 +10,15 @@ export default function Home({ onNavigate }) {
                     <p>Registrar e consultar vendas.</p>
                 </button>
 
-                <div className="card disabled">
+                <button className="card" onClick={() => onNavigate("compras")}>
                     <h2>Compras</h2>
-                    <p>Em breve.</p>
-                </div>
+                    <p>Registrar compras de fornecedores.</p>
+                </button>
 
-                <div className="card disabled">
+                <button className="card" onClick={() => onNavigate("estoque")}>
                     <h2>Estoque</h2>
-                    <p>Em breve.</p>
-                </div>
+                    <p>Movimentações, perdas e ajustes.</p>
+                </button>
             </div>
         </section>
     );
