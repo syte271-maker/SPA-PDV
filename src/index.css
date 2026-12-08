@@ -2,6 +2,8 @@
 body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6f8; color: #1f2937; }
 
 .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+.header button.logo { border: none; background: none; padding: 0; cursor: pointer; }
+.header button.logo img { height: 40px; }
 .nav { display: flex; gap: 8px; }
 .nav button { border: none; background: none; padding: 8px 12px; cursor: pointer; color: #6b7280; font-size: 15px; }
 .nav button.active { color: #2563eb; font-weight: 600; }

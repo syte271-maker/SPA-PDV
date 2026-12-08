@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+
 import Home from "./pages/Home.jsx";
 import Vendas from "./pages/Vendas.jsx";
 import Compras from "./pages/Compras.jsx";
@@ -10,7 +12,10 @@ export default function App() {
     return (
         <div>
             <header className="header">
-                <strong>Meu Sistema</strong>
+                <strong>Zero 1 Adega</strong>
+                <button className="logo" onClick={() => setPage("home")} title="Início">
+                    <img src="/Zero1 adega logo.jpg" alt="Logo" />
+                </button>
                 <nav className="nav">
                     <button className={page === "home" ? "active" : ""} onClick={() => setPage("home")}>
                         Início
