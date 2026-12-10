@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { getAllStockMovements, createLossMovement, createAdjustmentMovement } from "../services/stock.js";
-import { createProduct, getAllProducts } from "../services/products.js";
+import { createProduct, getAllProducts, getAllCategories, createCategory } from "../services/products.js";
 
 const reasonLabels = {
     compra: "Compra",
@@ -18,6 +18,11 @@ export default function Estoque() {
     // dados vindos da API
     const [movements, setMovements] = useState([]);
     const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
+
+    // Criação de nova categoria
+    const [isCreatingCategory, setIsCreatingCategory] = useState(false);
+    const [newCategoryName, setNewCategoryName] = useState("");
 
     // controle da tela
     const [loading, setLoading] = useState(true);
@@ -40,14 +45,53 @@ export default function Estoque() {
             setError("");
 
             const movementsResponse = await getAllStockMovements();
-            setMovements(movementsResponse.data.movements);
+            if (!movementsResponse.data) {
+                setMovements([]);
+                console.log(`Nenhuma movimentação encontrada. Resposta da API: ${JSON.stringify(movementsResponse.data)}`);
+            } else {
+                setMovements(movementsResponse.data);
+            }
 
             const productsResponse = await getAllProducts();
-            setProducts(productsResponse.data.products);
+            if (!productsResponse.data) {
+                setProducts([]);
+                console.log(`Nenhum produto encontrado. Resposta da API: ${JSON.stringify(productsResponse.data)}`);
+            } else {
+                setProducts(productsResponse.data);
+            }
+
+            const categoriesResponse = await getAllCategories();
+            if (!categoriesResponse.data) {
+                setCategories([]);
+                console.log(`Nenhuma categoria encontrada. Resposta da API: ${JSON.stringify(categoriesResponse.data)}`);
+            } else {
+                setCategories(categoriesResponse.data);
+            }
         } catch (err) {
             setError(err.message);
         } finally {
             setLoading(false);
+        }
+    }
+
+    //Cria nova categoria
+    async function handleCreateCategory() {
+        if (!newCategoryName.trim()) return;
+
+        try {
+            const newCategoryResponse = await createCategory({ name: newCategoryName });
+
+            const createdCategory = newCategoryResponse.data;
+            if (!createdCategory) {
+                throw new Error("Não foi possível criar a categoria. Verifique se ela já existe.");
+            }
+            setCategories([...categories, createdCategory]);
+            setNewCategoryName("");
+            setIsCreatingCategory(false);
+
+        } catch (err) {
+            console.error(err);
+            alert("Não foi possível criar a categoria. Verifique se ela já existe.");
         }
     }
 
@@ -182,9 +226,61 @@ export default function Estoque() {
                         </label>
                         <label>
                             Categoria
-                            <input required value={newProductCategory} onChange={(e) => setNewProductCategory(e.target.value)}
-                            />
+                            {!isCreatingCategory ? (
+                                <select
+                                    required
+                                    value={newProductCategory || ""}
+                                    onChange={(e) => {
+                                        const selectedValue = e.target.value;
+                                        if (selectedValue === "new_category") {
+                                            setIsCreatingCategory(true);
+                                            setNewProductCategory("");
+                                        } else {
+                                            setNewProductCategory(selectedValue);
+                                        }
+                                    }}
+                                    className={newProductCategory === "" ? "placeholder-ativo" : ""}
+                                >
+                                    <option value="" >
+                                        Selecione uma categoria...
+                                    </option>
+                                    {categories.map((cat) => (
+                                        <option key={cat._id} value={cat._id} className="">
+                                            {cat.name}
+                                        </option>
+                                    ))}
+                                    <option value="new_category" >
+                                        + Nova categoria...
+                                    </option>
+                                </select>
+                            ) : (
+                                <div className="new-category-container">
+                                    <input
+                                        type="text"
+                                        placeholder="Nome da categoria"
+                                        value={newCategoryName}
+                                        onChange={(e) => setNewCategoryName(e.target.value)}
+                                        autoFocus
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={handleCreateCategory}
+                                    >
+                                        Salvar
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setIsCreatingCategory(false);
+                                            setNewCategoryName("");
+                                        }}
+                                    >
+                                        Cancelar
+                                    </button>
+                                </div>
+                            )}
                         </label>
+
                         <label>
                             Descrição
                             <input placeholder="Opcional" value={newProductDescription} onChange={(e) => setnewProductDescription(e.target.value)}

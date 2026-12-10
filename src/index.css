@@ -39,6 +39,10 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6f8; color
 .form { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin-bottom: 24px; display: grid; gap: 14px; }
 .form h2 { margin: 0; }
 .form input, .form select { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; width: 100%; }
+.form select { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; width: 100%; color: #111827}
+.form select.placeholder-ativo { color: #9ca3af; }
+.form select.placeholder-ativo option { color: #111827; }
+.form div { display: flex; gap: 8px; }
 .form label { display: grid; gap: 4px; font-size: 14px; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .item-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; }

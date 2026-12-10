@@ -37,10 +37,20 @@ export default function Compras() {
             setError("");
 
             const purchasesResponse = await getAllPurchases();
-            setPurchases(purchasesResponse.data.purchases);
+            if (!purchasesResponse.data) {
+                setPurchases([]);
+                console.log(`Nenhuma compra encontrada. Resposta da API: ${JSON.stringify(purchasesResponse.data)}`);
+            } else {
+                setPurchases(purchasesResponse.data);
+            }
 
             const productsResponse = await getAllProducts();
-            setProducts(productsResponse.data.products);
+            if (!productsResponse.data) {
+                setProducts([]);
+                console.log(`Nenhum produto encontrado. Resposta da API: ${JSON.stringify(productsResponse.data)}`);
+            } else {
+                setProducts(productsResponse.data);
+            }
         } catch (err) {
             setError(err.message);
         } finally {
